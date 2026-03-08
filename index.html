@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d8cfe9" />
+    <title>Trigger Calm Quiet Shift</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel intro-panel">
+        <p class="tag">Installable PWA</p>
+        <h1>Trigger Calm Quiet Shift</h1>
+        <p>
+          A self-guided calming app with bilateral stimulation. Use while seated in a safe place and stop if this
+          feels too intense.
+        </p>
+        <p class="disclaimer">
+          Educational content only (personal experience) - not medical advice. If you need support, please see a qualified professional.
+        </p>
+      </section>
+
+      <section class="panel safety-panel">
+        <p class="section-title">Safety Before Session</p>
+        <label><input id="safeSeated" type="checkbox" /> I am not driving and I am in a safe place.</label>
+        <label><input id="safeStop" type="checkbox" /> I will stop if I feel distressed.</label>
+        <label><input id="safeNotCrisis" type="checkbox" /> I understand this is not crisis support.</label>
+      </section>
+
+      <section class="panel controls-panel">
+        <p class="section-title">Session Setup</p>
+        <div class="grid-two">
+          <label for="minutes">Length (minutes)</label>
+          <input id="minutes" type="range" min="2" max="30" value="10" />
+          <p class="value"><span id="minutesValue">10</span> min</p>
+
+          <label for="rounds">Rounds</label>
+          <input id="rounds" type="range" min="1" max="8" value="2" />
+          <p class="value"><span id="roundsValue">2</span></p>
+
+          <label for="pauseSeconds">Pause Between Rounds</label>
+          <input id="pauseSeconds" type="range" min="0" max="40" value="12" />
+          <p class="value"><span id="pauseValue">12</span> sec</p>
+
+          <label for="sweep">Sweep Speed</label>
+          <input id="sweep" type="range" min="1200" max="3600" step="100" value="2200" />
+          <p class="value"><span id="sweepValue">2.2</span> sec side-to-side</p>
+
+          <label for="intensity">Intensity</label>
+          <input id="intensity" type="range" min="1" max="5" value="2" />
+          <p class="value"><span id="intensityValue">2</span> / 5</p>
+        </div>
+
+        <div class="grid-two">
+          <label for="soundMode">Sound Profile</label>
+          <select id="soundMode">
+            <option value="brown">Brown Noise + Tones</option>
+            <option value="green">Green Noise + Tones</option>
+            <option value="tones">Soft Tones Only</option>
+          </select>
+
+          <label for="masterVolume">Volume</label>
+          <input id="masterVolume" type="range" min="0" max="1" step="0.01" value="0.35" />
+        </div>
+
+        <div class="toggles">
+          <label><input id="audioEnabled" type="checkbox" checked /> Audio</label>
+          <label><input id="hapticEnabled" type="checkbox" checked /> Haptics</label>
+        </div>
+
+        <div class="actions">
+          <button id="startSession" type="button">Start Session</button>
+          <button id="pauseSession" type="button" disabled>Pause</button>
+          <button id="stopSession" type="button" class="stop-btn" disabled>STOP</button>
+        </div>
+      </section>
+
+      <section class="panel stim-panel">
+        <p class="section-title">Bilateral Focus</p>
+        <div id="stimArena" class="stim-arena" aria-live="polite">
+          <div id="trackerDot" class="tracker-dot"></div>
+          <span class="ear left">L</span>
+          <span class="ear right">R</span>
+        </div>
+        <div class="status-row">
+          <p id="sessionState">Ready</p>
+          <p id="roundState">Round 0 / 0</p>
+          <p id="timeState">00:00</p>
+        </div>
+      </section>
+
+      <section class="panel grounding-panel">
+        <p class="section-title">Grounding</p>
+        <p>Need a reset? Open grounding prompts any time.</p>
+        <button id="openGrounding" type="button">Open Grounding Screen</button>
+      </section>
+
+      <section class="panel logs-panel">
+        <p class="section-title">Local Session Log</p>
+        <p class="small">Saved only on this device/browser. Nothing is uploaded.</p>
+        <ul id="logList"></ul>
+      </section>
+
+      <section class="panel install-panel">
+        <button id="installBtn" type="button" hidden>Install app</button>
+        <p class="small">Use browser menu if install does not appear: Install or Add to Home Screen.</p>
+      </section>
+    </main>
+
+    <dialog id="groundingDialog">
+      <div class="dialog-content">
+        <p class="section-title">Grounding 5-4-3-2-1</p>
+        <ol>
+          <li>Name 5 things you can see.</li>
+          <li>Name 4 things you can feel.</li>
+          <li>Name 3 things you can hear.</li>
+          <li>Name 2 things you can smell.</li>
+          <li>Name 1 kind thing you can tell yourself.</li>
+        </ol>
+        <p class="small">If distress increases, stop and seek qualified support.</p>
+        <button id="closeGrounding" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
